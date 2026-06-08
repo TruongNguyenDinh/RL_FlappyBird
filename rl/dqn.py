@@ -30,9 +30,9 @@ class DQNAgent:
         self.optimizer = optim.Adam(self.model.parameters(), lr=1e-3)
         self.criterion = nn.SmoothL1Loss()
 
-        self.gamma = 0.99
+        self.gamma = 0.99 
         self.epsilon = 1.0
-        self.epsilon_min = 0.001
+        self.epsilon_min = 0.01
         self.epsilon_decay = 0.995
         self.target_update_freq = 500
         self.train_step_count = 0

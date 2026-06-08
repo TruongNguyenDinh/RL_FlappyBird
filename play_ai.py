@@ -8,17 +8,12 @@ MODEL_PATH = "model/dqn_flappy_best.pth"
 
 
 def main():
-    print("B")
     agent = DQNAgent()
-    print("Loading model...")
-    print("C")
     agent.load(MODEL_PATH)
     print("Model loaded!")
     agent.epsilon = 0.0
 
     pygame.init()
-
-    print("A")
     env = FlappyBirdEnv()
 
     screen = pygame.display.set_mode(
@@ -29,12 +24,11 @@ def main():
         "Flappy Bird AI"
     )
     clock = pygame.time.Clock()
-    
-    print("D")
+
     state = env.reset()
 
     running = True
-    print("E")
+
     while running:
 
         clock.tick(60)
