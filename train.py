@@ -3,13 +3,13 @@ from rl.dqn import DQNAgent
 from rl.replay_buffer import ReplayBuffer
 import numpy as np
 
-EPISODES = 3000              # Tăng lên — dừng sớm nếu score tốt
+EPISODES = 3000             
 BATCH_SIZE = 128
 BUFFER_SIZE = 50000
 INITIAL_REPLAY_SIZE = 500
-TRAIN_PER_STEP = 1           # Train 2 batch mỗi step khi buffer đủ
+TRAIN_PER_STEP = 1           
 SAVE_PATH = "model/dqn_flappy.pth"
-BEST_SCORE = 0               # Theo dõi best để save riêng
+BEST_SCORE = 0            
 
 def main():
     global BEST_SCORE
@@ -33,14 +33,12 @@ def main():
             total_reward += reward
 
             if len(buffer) >= INITIAL_REPLAY_SIZE:
-                for _ in range(TRAIN_PER_STEP):   # Train nhiều lần/step
+                for _ in range(TRAIN_PER_STEP):   
                     batch = buffer.sample(BATCH_SIZE)
                     loss = agent.train_step(batch)
                     if loss is not None:
                         episode_losses.append(float(loss))
-
-        # Decay epsilon mỗi episode — KHÔNG update target ở đây nữa
-        # (đã được quản lý bên trong train_step theo step count)
+                        
         agent.decay_epsilon()
 
         avg_loss = np.mean(episode_losses) if episode_losses else 0.0

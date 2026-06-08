@@ -1,16 +1,16 @@
 import pygame
-
+from config import *
 class Bird:
     def __init__(self):
-        self.x = 100
-        self.y = 300
+        self.x = BIRD_X
+        self.y = BIRD_Y
 
-        self.width = 40
-        self.height = 30
+        self.width = BIRD_WIDTH
+        self.height = BIRD_HEIGHT
 
-        self.velocity = 0
-        self.gravity = 0.5 
-        self.jump_strength = -8
+        self.velocity = VELOCITY
+        self.gravity = GRAVITY
+        self.jump_strength = JUMP_STRENGTH
 
     def jump(self):
         self.velocity = self.jump_strength

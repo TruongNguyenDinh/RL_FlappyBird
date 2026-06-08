@@ -1,12 +1,12 @@
 import pygame
 import random
-
+from config import *
 class Pipe:
     def __init__(self,x,screen_height):
         self.x = x
 
-        self.width = 60
-        self.speed = 4
+        self.width = PIPE_WIDTH
+        self.speed = PIPE_SPEED
 
         self.screen_height = screen_height
 

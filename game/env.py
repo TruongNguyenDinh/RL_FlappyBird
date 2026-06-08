@@ -1,13 +1,14 @@
 from game.bird import Bird
 from game.pipe import Pipe
+from config import *
 import pygame
 
 
 class FlappyBirdEnv:
     def __init__(self):
-        self.width = 600
-        self.height = 600
-        self.pipe_spacing = 250
+        self.width = SCREEN_WIDTH
+        self.height = SCREEN_HEIGHT
+        self.pipe_spacing = PIPE_SPACING
         self.reset()
 
     def reset(self):
@@ -30,7 +31,6 @@ class FlappyBirdEnv:
         pipe_top    = (pipe.gap_y - pipe.gap_size/2 - self.bird.y) / self.height
         pipe_bottom = (pipe.gap_y + pipe.gap_size/2 - self.bird.y) / self.height
 
-        # Bỏ time_to_pipe — giá trị không ổn định, gây nhiễu network
         return [
             self.bird.y / self.height,
             self.bird.velocity / 10,
@@ -38,12 +38,10 @@ class FlappyBirdEnv:
             dy,
             pipe_top,
             pipe_bottom,
-        ]  # 6 features thay vì 7
+        ] # 6 INPUTS
 
 
     def step(self, action):
-        import math
-
         if action == 1:
             self.bird.jump()
 
@@ -58,20 +56,17 @@ class FlappyBirdEnv:
         pipe = self._get_next_pipe()
         error = (pipe.gap_y - self.bird.y) / self.height
 
-        # Reward đơn giản: sống = +0.1, chết = -1.0
         reward = 0.1
 
         bird_rect = self.bird.get_rect()
         top, bottom = pipe.get_rects()
 
-        # Qua ống
         for p in self.pipes:
             if p.x + p.width < self.bird.x and not p.passed:
                 p.passed = True
                 self.score += 1
                 reward += 1.0
 
-        # Chết — override tất cả
         crashed = (
             bird_rect.colliderect(top) or
             bird_rect.colliderect(bottom) or
@@ -83,9 +78,7 @@ class FlappyBirdEnv:
             reward = -1.0
 
         return self.get_state(), reward, self.done
-    # =========================
-    # RENDER
-    # =========================
+
     def render(self, screen):
         screen.fill((0, 0, 0))
 

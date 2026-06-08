@@ -2,6 +2,7 @@ import random
 import torch
 import torch.nn as nn
 import torch.optim as optim
+from config import *
 
 class DQN(nn.Module):
     def __init__(self):
@@ -30,11 +31,11 @@ class DQNAgent:
         self.optimizer = optim.Adam(self.model.parameters(), lr=1e-3)
         self.criterion = nn.SmoothL1Loss()
 
-        self.gamma = 0.99 
-        self.epsilon = 1.0
-        self.epsilon_min = 0.01
-        self.epsilon_decay = 0.995
-        self.target_update_freq = 500
+        self.gamma = GAMMA
+        self.epsilon = EPSILON_START
+        self.epsilon_min = EPSILON_MIN
+        self.epsilon_decay = EPSILON_DECAY
+        self.target_update_freq = TARGET_UPDATE_FREQ
         self.train_step_count = 0
 
     def act(self, state):
@@ -68,7 +69,7 @@ class DQNAgent:
         next_states = torch.as_tensor(next_states, dtype=torch.float32, device=self.device)
         dones       = torch.as_tensor(dones,       dtype=torch.float32, device=self.device)
 
-        # Bỏ clamp — reward đã nhỏ và rõ ràng, không cần normalize thêm
+        
         current_q = self.model(states).gather(1, actions.unsqueeze(1)).squeeze(1)
 
         with torch.no_grad():
